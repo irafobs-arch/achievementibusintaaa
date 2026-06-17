@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Rahasia untuk Ibu Sinta</title>
+
+<style>
+ body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#fff7d6);
+    overflow-x:hidden;
+    overflow-y:auto;
+    min-height:100vh;
+}
+}
+
+.container{
+    text-align:center;
+    padding-top:40px;
+}
+
+h1{
+    color:#ff4f81;
+}
+
+p{
+    color:#555;
+}
+
+.star{
+    position:absolute;
+    font-size:35px;
+    cursor:pointer;
+    transition:.3s;
+    animation:float 2s infinite ease-in-out;
+}
+
+.star:hover{
+    transform:scale(1.3);
+}
+
+@keyframes float{
+    50%{transform:translateY(-10px);}
+}
+
+#message{
+    display:none;
+    max-width:700px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    animation:fadeIn 1s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.ribbon{
+    font-size:70px;
+}
+
+button{
+    background:#ff4f81;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff2f6a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎁 Hidden Treasure Game 🎁</h1>
+    <p>Halo Ibu Sinta, ada pesan rahasia untuk Anda.</p>
+    <p>Temukan 3 bintang yang tersembunyi di layar ⭐</p>
+
+    <div id="counter">Bintang ditemukan: 0 / 3</div>
+
+    <div id="message">
+        <div class="ribbon">🏆</div>
+        <h2>Achievement Unlocked!</h2>
+        <h3>Guru Hebat Alif</h3>
+
+        <p>
+            Dear Ibu Sinta,
+        </p>
+
+        <p>
+            Terima kasih karena telah menjadi guru yang luar biasa bagi Alif.
+            Terima kasih atas kesabaran, perhatian, bimbingan, dan setiap ilmu
+            yang telah Ibu berikan selama ini.
+        </p>
+
+        <p>
+            Kami juga memohon maaf apabila selama proses belajar terdapat
+            perkataan, sikap, ataupun hal-hal dari kami maupun Alif yang kurang berkenan.
+            Semua itu tentu tidak pernah kami maksudkan.
+        </p>
+
+        <p>
+            Kehadiran Ibu sebagai guru memberikan banyak warna dalam perjalanan
+            belajar Alif. Setiap senyum, motivasi, dan dukungan yang Ibu berikan
+            akan menjadi kenangan yang berharga bagi kami.
+        </p>
+
+        <p>
+            Semoga Ibu Sinta selalu diberikan kesehatan, kebahagiaan,
+            dan kemudahan dalam setiap langkah untuk terus mendidik
+            anak-anak menjadi pribadi yang hebat.
+        </p>
+
+        <p>
+            Dengan penuh rasa hormat dan terima kasih,<br><br>
+            ❤️ Alif & Keluarga ❤️
+        </p>
+
+        <button onclick="alert('Terima kasih telah menjadi guru yang hebat untuk Alif ❤️')">
+            Claim Reward
+        </button>
+    </div>
+</div>
+
+<div class="star" style="top:20%; left:15%;">⭐</div>
+<div class="star" style="top:65%; left:80%;">⭐</div>
+<div class="star" style="top:40%; left:55%;">⭐</div>
+
+<script>
+let found = 0;
+
+document.querySelectorAll('.star').forEach(star=>{
+    star.addEventListener('click',()=>{
+        star.style.display='none';
+        found++;
+
+        document.getElementById('counter').innerText =
+        `Bintang ditemukan: ${found} / 3`;
+
+        if(found === 3){
+            document.getElementById('message').style.display='block';
+
+            const audio = new Audio(
+            'https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3'
+            );
+            audio.play();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
